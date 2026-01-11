@@ -1,0 +1,101 @@
+/* =========================================
+   NEXUS LANDING - Z-INDEX FIXED
+   ========================================= */
+
+.landing-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 2000; /* Background is at 2000 */
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: #000;
+    transition: opacity 0.8s ease;
+}
+
+/* --- 1. THE FLUID MESH BACKGROUND --- */
+.fluid-background {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #1a0b2e; 
+    z-index: -1;
+    overflow: hidden;
+}
+.orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.7;
+    animation: floatMesh 10s infinite alternate ease-in-out;
+}
+.orb-1 { width: 60vw; height: 60vw; background: #ff00cc; top: -10%; left: -10%; animation-duration: 12s; }
+.orb-2 { width: 50vw; height: 50vw; background: #3333ff; bottom: -10%; right: -10%; animation-duration: 15s; animation-delay: -2s; }
+.orb-3 { width: 40vw; height: 40vw; background: #ff9900; bottom: 10%; left: 20%; animation-duration: 18s; animation-delay: -5s; }
+.orb-4 { width: 45vw; height: 45vw; background: #9900ff; top: 20%; right: 20%; animation-duration: 20s; }
+
+@keyframes floatMesh {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(50px, 50px) scale(1); }
+}
+
+/* --- 2. THE LANDING CARD --- */
+.landing-card {
+    padding: 60px 80px;
+    display: flex; flex-direction: column; align-items: center;
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    transform-origin: center center;
+    animation: balloonExpand 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    
+    position: relative;
+    /* FIX: Z-Index 2005 puts the CARD content ABOVE the Mouse Light (2001) */
+    z-index: 2005;
+}
+
+@keyframes balloonExpand {
+    0% { transform: translateY(300px) scale(0.1); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.landing-card.closing { animation: balloonDeflate 0.8s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards; }
+@keyframes balloonDeflate {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(300px) scale(0.1); opacity: 0; }
+}
+
+/* --- 3. TEXT GLOW FIXES --- */
+.landing-title { 
+    font-size: 4.5rem; font-weight: 900; color: #fff; margin: 0; 
+    letter-spacing: -2px; 
+    /* FIX: Added Text Shadow so text is visible even if light is behind it */
+    text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 50px rgba(0, 198, 255, 0.4);
+}
+
+.landing-subtitle { color: rgba(255,255,255,0.8); margin-bottom: 40px; font-weight: 500; letter-spacing: 1px; }
+
+.enter-btn { 
+    padding: 16px 50px; background: #fff; color: #000; border-radius: 50px; 
+    border: none; font-weight: 800; cursor: pointer; transition: 0.3s; 
+    box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+}
+.enter-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255,255,255,0.4); }
+
+/* Reactor styles */
+.hologram-container { width: 180px; height: 180px; perspective: 1000px; margin-bottom: 30px; }
+.reactor { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.ring { position: absolute; border-radius: 50%; border: 4px solid transparent; box-shadow: 0 0 20px rgba(0, 114, 255, 0.5); }
+.ring-1 { width: 100%; height: 100%; border-top: 4px solid #fff; border-bottom: 4px solid #00c6ff; animation: spin 4s infinite linear; }
+.ring-2 { width: 80%; height: 80%; top: 10%; left: 10%; border-left: 4px solid #fff; animation: spin 5s infinite reverse linear; }
+.ring-3 { width: 60%; height: 60%; top: 20%; left: 20%; border-right: 4px solid #00c6ff; animation: spinX 6s infinite linear; }
+.core { width: 20%; height: 20%; background: #fff; position: absolute; top: 40%; left: 40%; border-radius: 50%; box-shadow: 0 0 40px #00c6ff, 0 0 80px #fff; animation: pulse 2s infinite ease-in-out; }
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes spinX { 100% { transform: rotateX(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.8); opacity: 0.8; } }
+
+/* GLOW BORDER ON CARD */
+.landing-card::before {
+    content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; 
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(0, 198, 255, 1), rgba(138, 43, 226, 0.6), transparent 40%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+    pointer-events: none; z-index: 3;
+}
